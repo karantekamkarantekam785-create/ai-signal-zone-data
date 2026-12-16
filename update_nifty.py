@@ -1,14 +1,13 @@
 import asyncio
-import json
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 NSE_URL = "https://mcp.nseindia.in/cmmkt/mcp"
 
-async def main():
-    async with streamable_http_client(NSE_URL)
 
-        read_stream, write_stream, _ = streams
+async def main():
+    async with streamable_http_client(NSE_URL) as streams:
+        read_stream, write_stream = streams
 
         async with ClientSession(read_stream, write_stream) as session:
             await session.initialize()
@@ -22,6 +21,6 @@ async def main():
                 if item.type == "text":
                     print(item.text)
 
+
 if __name__ == "__main__":
     asyncio.run(main())
-
