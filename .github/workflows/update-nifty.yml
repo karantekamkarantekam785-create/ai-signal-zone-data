@@ -1,3 +1,4 @@
+
 name: Update NIFTY 50 Data
 on: workflow_dispatch:
 permissions: contents: write
