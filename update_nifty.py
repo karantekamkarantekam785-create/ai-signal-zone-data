@@ -1,9 +1,10 @@
 import asyncio
+import json
+from pathlib import Path
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 NSE_URL = "https://mcp.nseindia.in/cmmkt/mcp"
-
 
 async def main():
     async with streamable_http_client(NSE_URL) as streams:
@@ -19,8 +20,24 @@ async def main():
 
             for item in result.content:
                 if item.type == "text":
-                    print(item.text)
+                    data = json.loads(item.text)
+                    index = data["index"]
 
+                    nifty_data = {
+                        "symbol": "NIFTY 50",
+                        "price": index.get("last"),
+                        "change": index.get("change"),
+                        "changePercent": index.get("percChange"),
+                        "timestamp": data.get("nseTimestamp"),
+                        "source": "NSE"
+                    }
+
+                    Path("nifty.json").write_text(
+                        json.dumps(nifty_data, indent=2),
+                        encoding="utf-8"
+                    )
+
+                    print(json.dumps(nifty_data, indent=2))
 
 if __name__ == "__main__":
     asyncio.run(main())
