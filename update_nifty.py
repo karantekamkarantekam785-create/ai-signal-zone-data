@@ -1,7 +1,7 @@
 import asyncio
 import json
 from mcp import ClientSession
-from mcp.client.streamable_http_client
+from mcp.client.streamable_http_import streamable_http_client
 
 NSE_URL = "https://mcp.nseindia.in/cmmkt/mcp"
 
