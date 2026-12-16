@@ -1,23 +1,26 @@
 name: Update NIFTY 50 Data
+on: workflow_dispatch:
+permissions: contents: write
+jobs: update-nifty: runs-on: ubuntu-latest
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
 
-on:
-  workflow_dispatch:
+  - name: Setup Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: "3.11"
 
-jobs:
-  update-nifty:
-    runs-on: ubuntu-latest
+  - name: Install dependencies
+    run: pip install mcp
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+  - name: Run NIFTY updater
+    run: python update_nifty.py
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install dependencies
-        run: pip install mcp
-
-      - name: Run NIFTY updater
-        run: python update_nifty.py
+  - name: Commit and push updated NIFTY data
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      git add nifty.json
+      git diff --cached --quiet || git commit -m "Update NIFTY 50 data"
+      git push
