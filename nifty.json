@@ -1,8 +1,8 @@
 {
   "symbol": "NIFTY 50",
-  "price": null,
-  "change": null,
-  "changePercent": null,
-  "timestamp": null,
+  "price": 25570.8,
+  "change": -95.9,
+  "changePercent": -0.37,
+  "timestamp": "17-Dec-2026 11:08:34",
   "source": "NSE"
 }
