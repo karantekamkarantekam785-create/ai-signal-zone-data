@@ -1,6 +1,6 @@
 
 name: Update NIFTY 50 Data
-on: workflow_dispatch:
+'on': workflow_dispatch:
 permissions: contents: write
 jobs: update-nifty: runs-on: ubuntu-latest
 steps:
