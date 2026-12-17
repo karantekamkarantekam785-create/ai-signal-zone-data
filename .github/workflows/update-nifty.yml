@@ -3,7 +3,8 @@ name: Update NIFTY 50 Data
 
 'on':
   workflow_dispatch:
-
+schedule:
+    - cron: "*/5 3-10 * * 1-5"
 permissions:
   contents: write
 
