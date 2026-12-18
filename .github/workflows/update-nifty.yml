@@ -6,7 +6,7 @@ name: Update NIFTY 50 Data
   schedule:
     - cron: "45,50,55 3 * * 1-5"
     - cron: "*/5 4-9 * * 1-5"
-    - cron: "0 10 * * 1-5"
+    - cron: "0,5,10,15,20,25,30 10 * * 1-5"
 permissions:
   contents: write
 
