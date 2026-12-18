@@ -12,7 +12,8 @@ async def main():
 
         async with ClientSession(read_stream, write_stream) as session:
             await session.initialize()
-
+tools = await session.list_tools()
+print([tool.name for tool in tools.tools])
             result = await session.call_tool(
                 "cm_get_index_quote",
                 {"indexName": "NIFTY 50"}
