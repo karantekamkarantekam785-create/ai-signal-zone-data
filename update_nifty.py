@@ -15,17 +15,12 @@ async def main():
             await session.initialize()
 
             tools = await session.list_tools()
-            result2 = await session.call_tool(
-    "cm_get_live_market_data",
-    {}
-)
 
-for item in result2.content:
-    if item.type == "text":
-        print("LIVE MARKET DATA:")
-        print(item.text)
             print("AVAILABLE NSE TOOLS:")
-            print([tool.name for tool in tools.tools])
+
+            for tool in tools.tools:
+                print(tool.name)
+                print(tool.inputSchema)
 
             result = await session.call_tool(
                 "cm_get_index_quote",
