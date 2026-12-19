@@ -20,7 +20,7 @@ async def main():
 
             for tool in tools.tools:
                 print(tool.name)
-                print(tool.inputSchema)
+               print(tool.input_schema)
 
             result = await session.call_tool(
                 "cm_get_index_quote",
