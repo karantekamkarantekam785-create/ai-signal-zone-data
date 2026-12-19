@@ -2,7 +2,7 @@ from openchart import NSEData
 from datetime import datetime
 
 nse = NSEData()
-nse.download()
+
 start = datetime(2026, 12, 18, 9, 15)
 end = datetime(2026, 12, 18, 15, 30)
 
