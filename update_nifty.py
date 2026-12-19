@@ -6,14 +6,18 @@ from mcp.client.streamable_http import streamable_http_client
 
 NSE_URL = "https://mcp.nseindia.in/cmmkt/mcp"
 
+
 async def main():
     async with streamable_http_client(NSE_URL) as streams:
         read_stream, write_stream = streams
 
         async with ClientSession(read_stream, write_stream) as session:
             await session.initialize()
-tools = await session.list_tools()
-print([tool.name for tool in tools.tools])
+
+            tools = await session.list_tools()
+            print("AVAILABLE NSE TOOLS:")
+            print([tool.name for tool in tools.tools])
+
             result = await session.call_tool(
                 "cm_get_index_quote",
                 {"indexName": "NIFTY 50"}
@@ -39,6 +43,7 @@ print([tool.name for tool in tools.tools])
                     )
 
                     print(json.dumps(nifty_data, indent=2))
+
 
 if __name__ == "__main__":
     asyncio.run(main())
