@@ -1,23 +1,15 @@
-from openchart import NSEData
-from datetime import datetime
-import requests
-print("NSE DATA SOURCE TEST START")
-nse = NSEData()
-print("NSE SEARCH RESULT:", nse.search("NIFTY 50", "IDX"))
-start = datetime(2026, 12, 18, 9, 15)
-end = datetime(2026, 12, 18, 15, 30)
+import yfinance as yf
 
-data = nse.historical(
-    "NIFTY 50",
-    "IDX",
-    start,
-    end,
-    "5m"
+data = yf.download(
+    "^NSEI",
+    period="5d",
+    interval="5m",
+    progress=False
 )
 
 if not data.empty:
-    print("NIFTY 50 CANDLES:")
+    print("NIFTY 50 5-MINUTE CANDLES:")
     print(data.tail(10))
 else:
-    print("No candle data available")
+    print("No candle data available from Yahoo Finance")
 
