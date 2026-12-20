@@ -1,6 +1,7 @@
 from openchart import NSEData
 from datetime import datetime
 import requests
+print("NSE DATA SOURCE TEST START")
 nse = NSEData()
 print("NSE SEARCH RESULT:", nse.search("NIFTY 50", "IDX"))
 start = datetime(2026, 12, 18, 9, 15)
