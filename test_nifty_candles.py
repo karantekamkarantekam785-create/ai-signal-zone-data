@@ -19,4 +19,4 @@ if not data.empty:
     print(data.tail(10))
 else:
     print("No candle data available")
-|
+
