@@ -7,7 +7,7 @@ start = datetime(2026, 12, 18, 9, 15)
 end = datetime(2026, 12, 18, 15, 30)
 
 data = nse.historical(
-    "26000",
+    "NIFTY 50",
     "IDX",
     start,
     end,
