@@ -3,9 +3,7 @@ import json
 from pathlib import Path
 import yfinance as yf 
 from mcp import ClientSession 
-from 
-mcp.client.streamable_http 
-import streamable_http_client
+from mcp.client.streamable_http import streamable_http_client
 NSE_URL = "https://mcp.nseindia.in/cmmkt/mcp"
 async def main():
 async with streamable_http_client(NSE_URL) as streams:
