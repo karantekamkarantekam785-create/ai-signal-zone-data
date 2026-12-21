@@ -126,4 +126,5 @@ async with streamable_http_client(NSE_URL) as streams:
 
         print("NIFTY 50 RESULT:")
         print(json.dumps(nifty_data, indent=2))
-if name == "main": asyncio.run(main())
+if name == "main": 
+   asyncio.run(main())
