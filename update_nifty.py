@@ -6,7 +6,7 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 NSE_URL = "https://mcp.nseindia.in/cmmkt/mcp"
 async def main():
-       async with streamable_http_client(NSE_URL) as streams:
+   async with streamable_http_client(NSE_URL) as streams:
     read_stream, write_stream = streams
 
     async with ClientSession(read_stream, write_stream) as session:
