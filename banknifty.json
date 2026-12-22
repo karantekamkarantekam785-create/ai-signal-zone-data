@@ -1,9 +1,9 @@
 {
   "symbol": "BANK NIFTY",
-  "price": 62706.5,
-  "ema9": 62715.91,
-  "ema21": 62601.11,
-  "rsi14": 66.21,
+  "price": 62697.05,
+  "ema9": 62713.89,
+  "ema21": 62600.1,
+  "rsi14": 65.06,
   "signal": "BUY",
   "source": "Yahoo Finance ^NSEBANK"
 }
