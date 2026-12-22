@@ -1,9 +1,9 @@
 {
   "symbol": "GOLD",
-  "price": 3597.7,
-  "ema9": 3596.56,
-  "ema21": 3597.38,
-  "rsi14": 48.99,
-  "signal": "SELL",
+  "price": 3630.6,
+  "ema9": 3614.71,
+  "ema21": 3607.85,
+  "rsi14": 83.67,
+  "signal": "WAIT",
   "source": "Yahoo Finance GC=F"
 }
