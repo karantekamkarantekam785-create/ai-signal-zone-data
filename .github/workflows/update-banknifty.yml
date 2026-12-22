@@ -1,4 +1,4 @@
-ename: Update BANK NIFTY Data
+name: Update BANK NIFTY Data
 
 'on':
   workflow_dispatch:
