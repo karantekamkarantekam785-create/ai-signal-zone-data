@@ -1,4 +1,4 @@
-herename: Update GOLD Data
+name: Update GOLD Data
 
 'on':
   workflow_dispatch:
