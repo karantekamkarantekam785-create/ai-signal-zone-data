@@ -1,4 +1,4 @@
-hereimport json
+import json
 from pathlib import Path
 import yfinance as yf
 
