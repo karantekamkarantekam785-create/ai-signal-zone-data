@@ -1,9 +1,9 @@
 {
   "symbol": "NIFTY 50",
-  "price": 25459.6,
-  "change": -5.6,
-  "changePercent": -0.02,
-  "timestamp": "23-Dec-2026 15:39:33",
+  "price": 25526.0,
+  "change": 60.8,
+  "changePercent": 0.24,
+  "timestamp": "23-Dec-2026 15:40:00",
   "source": "NSE",
   "ema9": 25449.96,
   "ema21": 25448.79,
