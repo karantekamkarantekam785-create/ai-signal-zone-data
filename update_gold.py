@@ -70,6 +70,7 @@ def main():
 
     data = {
         "symbol": "GOLD",
+        "timestamp": close.index[-1].isoformat(),
         "price": round(float(close.iloc[-1]), 2),
         "ema9": round(last_ema9, 2),
         "ema21": round(last_ema21, 2),
