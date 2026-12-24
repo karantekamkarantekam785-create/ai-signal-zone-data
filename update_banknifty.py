@@ -52,7 +52,7 @@ def main():
     last_ema9 = float(ema9.iloc[-1])
     last_ema21 = float(ema21.iloc[-1])
     last_rsi = float(rsi.iloc[-1])
-        prev_ema9 = float(ema9.iloc[-2])
+    prev_ema9 = float(ema9.iloc[-2])
     prev_ema21 = float(ema21.iloc[-2])
     prev_rsi = float(rsi.iloc[-2])
     
