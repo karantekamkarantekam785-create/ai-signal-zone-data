@@ -9,5 +9,6 @@
   "ema21": 25278.86,
   "rsi14": 39.91,
   "signal": "SELL",
+  "candleTimestamp": "2026-12-24T15:25:00+05:30",
   "candleSource": "Yahoo Finance"
 }
