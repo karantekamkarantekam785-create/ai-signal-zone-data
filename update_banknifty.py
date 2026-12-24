@@ -81,4 +81,5 @@ Path("banknifty.json").write_text(
 
 print("BANK NIFTY RESULT:")
 print(json.dumps(result, indent=2))
-if name == "main": main()
+if name == "main": 
+  main()
