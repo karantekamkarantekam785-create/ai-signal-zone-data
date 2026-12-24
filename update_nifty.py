@@ -116,7 +116,8 @@ async def main():
                     "ema21": round(last_ema21, 2),
                     "rsi14": round(last_rsi, 2),
                     "signal": signal,
-                    "candleSource": "Yahoo Finance"
+                    "candleTimestamp": close.index[-1].isoformat(),
+                   "candleSource": "Yahoo Finance"
                 })
 
         Path("nifty.json").write_text(
