@@ -1,87 +1,98 @@
 import json
 from pathlib import Path
 import yfinance as yf
-def main(): data = yf.download( "^NSEBANK", period="5d", interval="5m", progress=False )
-if data.empty:
-    print("BANK NIFTY DATA NOT AVAILABLE")
-    return
 
-close_data = data["Close"]
 
-close = (
-    close_data.iloc[:, 0]
-    if hasattr(close_data, "columns")
-    else close_data
-).dropna()
+def main():
+    data = yf.download(
+        "^NSEBANK",
+        period="5d",
+        interval="5m",
+        progress=False
+    )
 
-if len(close) < 22:
-    print("Not enough BANK NIFTY data")
-    return
+    if data.empty:
+        print("BANK NIFTY DATA NOT AVAILABLE")
+        return
 
-ema9 = close.ewm(span=9, adjust=False).mean()
-ema21 = close.ewm(span=21, adjust=False).mean()
+    close_data = data["Close"]
 
-delta = close.diff()
-gain = delta.clip(lower=0)
-loss = -delta.clip(upper=0)
+    close = (
+        close_data.iloc[:, 0]
+        if hasattr(close_data, "columns")
+        else close_data
+    ).dropna()
 
-avg_gain = gain.ewm(
-    alpha=1/14,
-    min_periods=14,
-    adjust=False
-).mean()
+    if len(close) < 22:
+        print("Not enough BANK NIFTY data")
+        return
 
-avg_loss = loss.ewm(
-    alpha=1/14,
-    min_periods=14,
-    adjust=False
-).mean()
+    ema9 = close.ewm(span=9, adjust=False).mean()
+    ema21 = close.ewm(span=21, adjust=False).mean()
 
-rs = avg_gain / avg_loss.replace(0, float("nan"))
-rsi = 100 - (100 / (1 + rs))
+    delta = close.diff()
+    gain = delta.clip(lower=0)
+    loss = -delta.clip(upper=0)
 
-last_ema9 = float(ema9.iloc[-1])
-last_ema21 = float(ema21.iloc[-1])
-last_rsi = float(rsi.iloc[-1])
+    avg_gain = gain.ewm(
+        alpha=1/14,
+        min_periods=14,
+        adjust=False
+    ).mean()
 
-prev_ema9 = float(ema9.iloc[-2])
-prev_ema21 = float(ema21.iloc[-2])
-prev_rsi = float(rsi.iloc[-2])
+    avg_loss = loss.ewm(
+        alpha=1/14,
+        min_periods=14,
+        adjust=False
+    ).mean()
 
-signal = "WAIT"
+    rs = avg_gain / avg_loss.replace(0, float("nan"))
+    rsi = 100 - (100 / (1 + rs))
 
-if (
-    last_ema9 > last_ema21
-    and prev_ema9 > prev_ema21
-    and 50 <= last_rsi <= 70
-    and prev_rsi >= 50
-):
-    signal = "BUY"
+    last_ema9 = float(ema9.iloc[-1])
+    last_ema21 = float(ema21.iloc[-1])
+    last_rsi = float(rsi.iloc[-1])
 
-elif (
-    last_ema9 < last_ema21
-    and prev_ema9 < prev_ema21
-    and 30 <= last_rsi < 50
-    and prev_rsi < 50
-):
-    signal = "SELL"
+    prev_ema9 = float(ema9.iloc[-2])
+    prev_ema21 = float(ema21.iloc[-2])
+    prev_rsi = float(rsi.iloc[-2])
 
-result = {
-    "symbol": "BANK NIFTY",
-    "price": round(float(close.iloc[-1]), 2),
-    "ema9": round(last_ema9, 2),
-    "ema21": round(last_ema21, 2),
-    "rsi14": round(last_rsi, 2),
-    "signal": signal,
-    "source": "Yahoo Finance ^NSEBANK"
-}
+    signal = "WAIT"
 
-Path("banknifty.json").write_text(
-    json.dumps(result, indent=2),
-    encoding="utf-8"
-)
+    if (
+        last_ema9 > last_ema21
+        and prev_ema9 > prev_ema21
+        and 50 <= last_rsi <= 70
+        and prev_rsi >= 50
+    ):
+        signal = "BUY"
 
-print("BANK NIFTY RESULT:")
-print(json.dumps(result, indent=2))
-if name == "main": 
-  main()
+    elif (
+        last_ema9 < last_ema21
+        and prev_ema9 < prev_ema21
+        and 30 <= last_rsi < 50
+        and prev_rsi < 50
+    ):
+        signal = "SELL"
+
+    result = {
+        "symbol": "BANK NIFTY",
+        "price": round(float(close.iloc[-1]), 2),
+        "ema9": round(last_ema9, 2),
+        "ema21": round(last_ema21, 2),
+        "rsi14": round(last_rsi, 2),
+        "signal": signal,
+        "source": "Yahoo Finance ^NSEBANK"
+    }
+
+    Path("banknifty.json").write_text(
+        json.dumps(result, indent=2),
+        encoding="utf-8"
+    )
+
+    print("BANK NIFTY RESULT:")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
