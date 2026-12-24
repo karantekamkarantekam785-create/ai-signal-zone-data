@@ -1,4 +1,6 @@
-import json from pathlib import Path import yfinance as yf
+import json
+from pathlib import Path
+import yfinance as yf
 def main(): data = yf.download( "^NSEBANK", period="5d", interval="5m", progress=False )
 if data.empty:
     print("BANK NIFTY DATA NOT AVAILABLE")
