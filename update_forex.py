@@ -98,4 +98,4 @@ output = {
 with open("forex.json", "w") as file:
     json.dump(output, file, indent=2)
 
-print(json.dumps(output, indent=2))￼Enter
+print(json.dumps(output, indent=2))
