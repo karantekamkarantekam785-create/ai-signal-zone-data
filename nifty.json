@@ -1,14 +1,14 @@
 {
   "symbol": "NIFTY 50",
-  "price": 25317.1,
-  "change": -73.55,
-  "changePercent": -0.29,
-  "timestamp": "29-Dec-2026 11:10:33",
+  "price": 25215.1,
+  "change": -175.55,
+  "changePercent": -0.69,
+  "timestamp": "29-Dec-2026 12:24:34",
   "source": "NSE",
-  "ema9": 25325.17,
-  "ema21": 25337.1,
-  "rsi14": 41.18,
-  "signal": "SELL",
-  "candleTimestamp": "2026-12-29T11:10:00+05:30",
+  "ema9": 25240.61,
+  "ema21": 25270.48,
+  "rsi14": 23.67,
+  "signal": "WAIT",
+  "candleTimestamp": "2026-12-29T12:25:00+05:30",
   "candleSource": "Yahoo Finance"
 }
