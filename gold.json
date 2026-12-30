@@ -1,10 +1,10 @@
 {
   "symbol": "GOLD",
-  "timestamp": "2026-12-30T07:20:00-05:00",
-  "price": 3544.0,
-  "ema9": 3547.05,
-  "ema21": 3550.65,
-  "rsi14": 28.05,
+  "timestamp": "2026-12-30T08:25:00-05:00",
+  "price": 3532.6,
+  "ema9": 3537.04,
+  "ema21": 3541.14,
+  "rsi14": 28.26,
   "signal": "WAIT",
   "source": "Yahoo Finance GC=F"
 }
