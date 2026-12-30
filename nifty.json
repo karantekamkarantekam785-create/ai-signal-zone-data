@@ -6,8 +6,8 @@
   "timestamp": "30-Dec-2026 15:40:00",
   "source": "NSE",
   "ema9": 25099.36,
-  "ema21": 25100.93,
-  "rsi14": 59.79,
+  "ema21": 25100.96,
+  "rsi14": 59.75,
   "signal": "WAIT",
   "candleTimestamp": "2026-12-30T15:25:00+05:30",
   "candleSource": "Yahoo Finance"
