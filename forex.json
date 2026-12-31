@@ -1,36 +1,36 @@
 {
-  "updatedAt": "2026-12-31T03:50:12.446188+00:00",
+  "updatedAt": "2026-12-31T04:48:07.419082+00:00",
   "markets": {
     "EUR/USD": {
       "symbol": "EUR/USD",
-      "price": 1.05951,
-      "ema9": 1.059618,
-      "ema21": 1.059693,
-      "rsi14": 46.32,
+      "price": 1.0594,
+      "ema9": 1.059475,
+      "ema21": 1.05959,
+      "rsi14": 43.7,
       "signal": "SELL",
-      "candleTimestamp": "2026-12-31 03:30:00",
+      "candleTimestamp": "2026-12-31 04:30:00",
       "source": "Twelve Data",
       "timeframe": "15min"
     },
     "GBP/USD": {
       "symbol": "GBP/USD",
-      "price": 1.26991,
-      "ema9": 1.269812,
-      "ema21": 1.269906,
-      "rsi14": 49.73,
+      "price": 1.2699,
+      "ema9": 1.2698,
+      "ema21": 1.269865,
+      "rsi14": 44.84,
       "signal": "SELL",
-      "candleTimestamp": "2026-12-31 03:30:00",
+      "candleTimestamp": "2026-12-31 04:30:00",
       "source": "Twelve Data",
       "timeframe": "15min"
     },
     "USD/JPY": {
       "symbol": "USD/JPY",
-      "price": 162.34112,
-      "ema9": 162.358544,
-      "ema21": 162.365069,
-      "rsi14": 33.63,
-      "signal": "SELL",
-      "candleTimestamp": "2026-12-31 03:30:00",
+      "price": 162.39672,
+      "ema9": 162.372927,
+      "ema21": 162.370086,
+      "rsi14": 71.58,
+      "signal": "WAIT",
+      "candleTimestamp": "2026-12-31 04:30:00",
       "source": "Twelve Data",
       "timeframe": "15min"
     }
