@@ -3,7 +3,7 @@
   "timestamp": "2027-01-01T15:25:00+05:30",
   "price": 62864.5,
   "ema9": 62863.9,
-  "ema21": 62839.09,
+  "ema21": 62839.1,
   "rsi14": 54.1,
   "signal": "BUY",
   "source": "Yahoo Finance ^NSEBANK"
