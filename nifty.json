@@ -5,9 +5,9 @@
   "changePercent": -0.14,
   "timestamp": "01-Jan-2027 15:40:00",
   "source": "NSE",
-  "ema9": 25295.0,
-  "ema21": 25289.43,
-  "rsi14": 52.13,
+  "ema9": 25295.03,
+  "ema21": 25289.46,
+  "rsi14": 52.11,
   "signal": "BUY",
   "candleTimestamp": "2027-01-01T15:25:00+05:30",
   "candleSource": "Yahoo Finance"
