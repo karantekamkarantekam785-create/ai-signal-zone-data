@@ -19,3 +19,4 @@ body { margin: 0; padding: 20px; background: #07111f; color: white; font-family:
 <div class="card">
 <h3>BTC / USDT</h3>
 <p id="btcPrice">Loading...</p>
+</div>
